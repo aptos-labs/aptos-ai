@@ -156,10 +156,12 @@ jobs:
         if: runner.os == 'Linux'
         run: bash .github/workflows/build-scripts/setup-linux.sh
 
-      - name: Install macOS build deps
+      - name: Configure macOS OpenSSL
         if: runner.os == 'macOS'
         run: |
-          brew install pkg-config openssl@3 cmake llvm lld
+          # pkg-config, cmake and openssl@3 are preinstalled on the macOS runners.
+          # Do not `brew install` here: Homebrew has no Intel bottles, so any
+          # install or upgrade compiles from source and exceeds the job timeout.
           OPENSSL_PREFIX="$(brew --prefix openssl@3)"
           echo "OPENSSL_DIR=${OPENSSL_PREFIX}" >> "$GITHUB_ENV"
           echo "PKG_CONFIG_PATH=${OPENSSL_PREFIX}/lib/pkgconfig" >> "$GITHUB_ENV"
